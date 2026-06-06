@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<title>국악 장단 올인원 플랫폼</title>
+
+<style>
+body{
+margin:0;
+font-family:Arial;
+background:#f5f7ff;
+text-align:center;
+}
+
+/* 화면 */
+.screen{
+display:none;
+height:100vh;
+justify-content:center;
+align-items:center;
+flex-direction:column;
+}
+
+.active{
+display:flex;
+}
+
+/* 제목 */
+h1{
+font-size:40px;
+color:#2b4cff;
+}
+
+/* 버튼 */
+button{
+padding:18px 28px;
+font-size:20px;
+margin:10px;
+border:none;
+border-radius:15px;
+cursor:pointer;
+background:#2b4cff;
+color:white;
+}
+
+button:hover{
+background:#1b2fa8;
+}
+
+/* 카드 */
+.card{
+background:white;
+padding:25px;
+margin:10px;
+border-radius:20px;
+box-shadow:0 3px 10px rgba(0,0,0,0.1);
+font-size:26px;
+font-weight:bold;
+}
+
+/* 줄 배치 */
+.row{
+display:flex;
+justify-content:center;
+flex-wrap:wrap;
+gap:15px;
+margin:10px;
+}
+
+/* 장단 출력 */
+#output{
+font-size:30px;
+margin-top:20px;
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- 🟡 시작 화면 -->
+<div id="start" class="screen active">
+
+<h1>🎵 국악 장단 올인원</h1>
+
+<button onclick="goLearn()">📚 장단 이해</button>
+<button onclick="goBody()">🥁 몸으로 표현</button>
+<button onclick="goCreate()">🎼 장단 창작</button>
+
+</div>
+
+<!-- 🟢 1단계: 전통 장단 -->
+<div id="learn" class="screen">
+
+<h1>📚 전통 장단 이해</h1>
+
+<div class="row">
+
+<div class="card">굿거리</div>
+<div class="card">자진모리</div>
+<div class="card">세마치</div>
+
+</div>
+
+<button onclick="reset()">처음으로</button>
+
+</div>
+
+<!-- 🟠 2단계: 몸활동 -->
+<div id="body" class="screen">
+
+<h1>🥁 몸으로 표현하기</h1>
+
+<div class="row">
+
+<div class="card">손 (약/강)</div>
+<div class="card">발 (약/강)</div>
+<div class="card">무릎 (약/강)</div>
+
+</div>
+
+<button onclick="randomBody()">🎲 랜덤 장단 생성</button>
+
+<div id="output"></div>
+
+<button onclick="reset()">처음으로</button>
+
+</div>
+
+<!-- 🔵 3단계: 창작 -->
+<div id="create" class="screen">
+
+<h1>🎼 나만의 장단 만들기</h1>
+
+<div class="row">
+
+<button onclick="add('덩')">덩</button>
+<button onclick="add('쿵')">쿵</button>
+<button onclick="add('기덕')">기덕</button>
+<button onclick="add('덕')">덕</button>
+<button onclick="add('더러러러')">더러러러</button>
+
+</div>
+
+<div id="output2" class="card">아직 없음</div>
+
+<button onclick="play()">▶ 재생 (소리 연결 예정)</button>
+<button onclick="resetCreate()">초기화</button>
+
+<button onclick="reset()">처음으로</button>
+
+</div>
+
+<script>
+
+let seq=[];
+let soundsEnabled=false; // 👉 나중에 mp3 연결용 구조
+
+/* 화면 이동 */
+function goLearn(){
+hideAll();
+document.getElementById("learn").classList.add("active");
+}
+
+function goBody(){
+hideAll();
+document.getElementById("body").classList.add("active");
+}
+
+function goCreate(){
+hideAll();
+document.getElementById("create").classList.add("active");
+}
+
+function reset(){
+hideAll();
+document.getElementById("start").classList.add("active");
+}
+
+/* 화면 숨김 */
+function hideAll(){
+document.querySelectorAll(".screen").forEach(s=>{
+s.classList.remove("active");
+});
+}
+
+/* 🥁 몸활동 랜덤 */
+function randomBody(){
+
+const items=[
+"손(강)",
+"손(약)",
+"발(강)",
+"발(약)",
+"무릎(강)",
+"무릎(약)"
+];
+
+let result=[];
+
+for(let i=0;i<5;i++){
+result.push(items[Math.floor(Math.random()*items.length)]);
+}
+
+document.getElementById("output").innerText=
+result.join(" - ");
+
+}
+
+/* 🎼 창작 */
+function add(v){
+seq.push(v);
+document.getElementById("output2").innerText=seq.join(" - ");
+}
+
+function resetCreate(){
+seq=[];
+document.getElementById("output2").innerText="아직 없음";
+}
+
+/* 🔊 소리 연결 예정 구조 */
+function play(){
+
+// 👉 GitHub mp3 연결 자리 (나중에 사용)
+console.log("재생:", seq);
+
+// 예시 구조:
+// new Audio("sounds/dung.mp3").play();
+
+alert("재생 기능 (소리 연결 예정 구조)");
+}
+
+</script>
+
+</body>
+</html>
